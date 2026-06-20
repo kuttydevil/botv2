@@ -1,0 +1,72 @@
+{
+  "login": {
+    "main_login_btn": [
+      "//button[@id='header-login-button']",
+      "//button[contains(text(), 'Log in')]"
+    ],
+    "use_phone_email": [
+      "//div[text()='Use phone or email']",
+      "//div[contains(text(), 'Use phone / email / username')]",
+      "//div[contains(text(), 'phone / email')]"
+    ],
+    "use_email_tab": [
+      "//a[@href='/login/phone-or-email/email']",
+      "//div[@data-e2e='email-tab']",
+      "//a[contains(text(), 'Use email or username')]"
+    ],
+    "username": [
+      "//input[@name='username']",
+      "//input[@placeholder='Email or username']"
+    ],
+    "password": [
+      "//input[@type='password']",
+      "//input[@autocomplete='new-password']",
+      "//input[@placeholder='Password']"
+    ],
+    "submit_btn": [
+      "//button[@data-e2e='login-button']",
+      "//button[@type='submit']"
+    ],
+    "profile_icon": [
+      "//a[@data-e2e='profile-icon']",
+      "//div[@data-e2e='nav-profile']",
+      "//a[contains(@href, '/@') and contains(@aria-label, 'Profile')]"
+    ]
+  },
+  "upload": {
+    "file_input": [
+      "//input[@type='file' and @accept='video/*']",
+      "//input[@type='file']"
+    ],
+    "turn_on_btn": [
+      "//button[.//div[text()='Turn on']]",
+      "//button[contains(., 'Turn on')]"
+    ],
+    "got_it_btn": [
+      "//button[.//div[text()='Got it']]",
+      "//button[contains(., 'Got it')]"
+    ],
+    "caption_area": [
+      "//div[contains(@class, 'public-DraftEditor-content')]",
+      "//div[@role='combobox' and @contenteditable='true']"
+    ],
+    "post_btn": [
+      "//button[@data-e2e='post_video_button']",
+      "//button[.//div[text()='Post']]"
+    ],
+    "success_indicator": [
+      "//div[@data-tt='components_PostTable_Absolute']",
+      "//div[contains(text(), 'Manage your posts')]"
+    ]
+  },
+  "scraping": {
+    "reel_link": [
+      "//div[@data-e2e='user-post-item']//a",
+      "//a[contains(@href, '/video/')]"
+    ],
+    "thumbnail_img": [
+      ".//img",
+      ".//video"
+    ]
+  }
+}

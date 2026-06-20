@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>PWOLI v5 | Unified Command</title>
+    
+    <!-- External Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        acid: '#d4ff00', 
+                        neon: '#ff00ff', 
+                        ice: '#00ffff',
+                        void: '#020617', 
+                        surface: '#0f172a', 
+                        panel: '#1e293b'
+                    },
+                    spacing: {
+                        'safe-bottom': 'env(safe-area-inset-bottom)',
+                        'safe-top': 'env(safe-area-inset-top)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Base Reset & Fonts */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html, body { 
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+            background: #020617; 
+            color: #f1f5f9; 
+            font-family: 'Inter', sans-serif; 
+            overscroll-behavior-y: none;
+        }
+        
+        ::-webkit-scrollbar { 
+            width: 4px; 
+            height: 4px; 
+        }
+        
+        ::-webkit-scrollbar-track { 
+            background: transparent; 
+        }
+        
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(255,255,255,0.2); 
+            border-radius: 10px; 
+        }
+        
+        ::-webkit-scrollbar-thumb:hover { 
+            background: #d4ff00; 
+        }
+
+        .font-syne { 
+            font-family: 'Syne', sans-serif; 
+        }
+        
+        .font-mono { 
+            font-family: 'JetBrains Mono', monospace; 
+        }
+
+        /* Dynamic Theme Variables */
+        body.theme-ig { 
+            --acc: #ff00ff; 
+            --acc-glow: rgba(255, 0, 255, 0.4); 
+            --bg-grad: radial-gradient(circle at top right, #3b0764, #111827, #020617); 
+        }
+        
+        body.theme-tt { 
+            --acc: #00ffff; 
+            --acc-glow: rgba(0, 255, 255, 0.4); 
+            --bg-grad: radial-gradient(circle at top right, #083344, #111827, #020617); 
+        }
+        
+        body { 
+            background: var(--bg-grad); 
+            transition: background 0.5s ease; 
+        }
+
+        /* Glassmorphism */
+        .glass { 
+            background: rgba(15, 23, 42, 0.75); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); 
+        }
+        
+        .glass-card { 
+            background: rgba(30, 41, 59, 0.6); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 1rem; 
+            transition: all 0.2s ease; 
+        }
+        
+        .glass-card:hover { 
+            border-color: rgba(255, 255, 255, 0.15); 
+            background: rgba(30, 41, 59, 0.8); 
+        }
+
+        /* Buttons - Enterprise Touch Standards */
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            font-family: 'Syne', sans-serif; 
+            font-weight: 800; 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: .08em; 
+            cursor: pointer; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 0.75rem; 
+            transition: all .15s ease; 
+            white-space: nowrap; 
+            min-height: 44px; /* Apple HIG Standard */
+        }
+        
+        .btn:active {
+            transform: scale(0.96);
+        }
+        
+        .btn-theme { 
+            background: var(--acc); 
+            color: #000; 
+            box-shadow: 0 0 15px var(--acc-glow); 
+        }
+        
+        .btn-theme:hover { 
+            background: #fff; 
+            box-shadow: 0 4px 20px var(--acc-glow); 
+        }
+        
+        .btn-acid { 
+            background: #d4ff00; 
+            color: #000; 
+            box-shadow: 0 0 15px rgba(212, 255, 0, 0.15); 
+        }
+        
+        .btn-acid:hover { 
+            background: #fff; 
+            box-shadow: 0 4px 20px rgba(212, 255, 0, 0.4); 
+        }
+        
+        .btn-ice { 
+            background: rgba(0, 255, 255, 0.1); 
+            color: #00ffff; 
+            border: 1px solid rgba(0, 255, 255, 0.4); 
+        }
+        
+        .btn-ice:hover { 
+            background: rgba(0, 255, 255, 0.2); 
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); 
+        }
+        
+        .btn-ghost { 
+            background: rgba(255, 255, 255, 0.05); 
+            color: rgba(255, 255, 255, 0.8); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        
+        .btn-ghost:hover { 
+            background: rgba(255, 255, 255, 0.15); 
+            color: #fff; 
+        }
+        
+        .btn-red { 
+            background: rgba(239, 68, 68, 0.1); 
+            color: #ef4444; 
+            border: 1px solid rgba(239, 68, 68, 0.4); 
+        }
+        
+        .btn-red:hover { 
+            background: rgba(239, 68, 68, 0.2); 
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); 
+        }
+
+        /* Elements */
+        .badge { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 10px; 
+            font-weight: 700; 
+            letter-spacing: .1em; 
+            text-transform: uppercase; 
+            padding: 4px 10px; 
+            border-radius: 9999px; 
+            border: 1px solid currentColor; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+        }
+        
+        .toggle { 
+            width: 44px; 
+            height: 24px; 
+            background: rgba(0,0,0,0.5); 
+            border: 1px solid rgba(255,255,255,0.2); 
+            border-radius: 12px; 
+            position: relative; 
+            cursor: pointer; 
+            transition: all .2s; 
+        }
+        
+        .toggle.on { 
+            background: var(--acc-glow); 
+            border-color: var(--acc); 
+        }
+        
+        .toggle::after { 
+            content: ''; 
+            position: absolute; 
+            top: 3px; 
+            left: 3px; 
+            width: 16px; 
+            height: 16px; 
+            background: #888; 
+            border-radius: 50%; 
+            transition: all .2s cubic-bezier(0.4, 0.0, 0.2, 1); 
+        }
+        
+        .toggle.on::after { 
+            left: 23px; 
+            background: var(--acc); 
+            box-shadow: 0 0 8px var(--acc-glow); 
+        }
+
+        .nav-item { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 11px; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: .1em; 
+            color: rgba(255, 255, 255, 0.5); 
+            cursor: pointer; 
+            padding: 12px 16px; 
+            border-radius: 0.75rem; 
+            transition: all .2s; 
+            white-space: nowrap; 
+        }
+        
+        .nav-item:hover { 
+            color: #fff; 
+            background: rgba(255, 255, 255, 0.08); 
+        }
+        
+        .nav-item.active { 
+            color: var(--acc); 
+            background: var(--acc-glow); 
+            border: 1px solid var(--acc-glow); 
+        }
+
+        .cfg-input { 
+            background: rgba(0, 0, 0, 0.5); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            color: #f1f5f9; 
+            font-family: 'JetBrains Mono', monospace; 
+            /* 16px on mobile prevents iOS Safari auto-zoom, scales to 13px on desktop */
+            font-size: 16px; 
+            padding: 12px 16px; 
+            border-radius: 0.75rem; 
+            width: 100%; 
+            outline: none; 
+            transition: all .2s; 
+            min-height: 48px;
+        }
+        
+        @media (min-width: 768px) {
+            .cfg-input { font-size: 13px; }
+        }
+        
+        .cfg-input:focus { 
+            border-color: var(--acc); 
+            box-shadow: 0 0 0 3px var(--acc-glow); 
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .cfg-label { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 10px; 
+            font-weight: 700; 
+            letter-spacing: .1em; 
+            text-transform: uppercase; 
+            color: rgba(255, 255, 255, 0.6); 
+            margin-bottom: 8px; 
+            display: block; 
+        }
+
+        .preview-cell { 
+            background: #000; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 1rem; 
+            position: relative; 
+            overflow: hidden; 
+            aspect-ratio: 16/9; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4); 
+        }
+        
+        .preview-cell.live-border { 
+            border-color: var(--acc); 
+            box-shadow: 0 0 0 1px var(--acc), 0 0 25px var(--acc-glow); 
+        }
+        
+        .dot { 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            flex-shrink: 0; 
+        }
+        
+        .dot-theme { background: var(--acc); box-shadow: 0 0 10px var(--acc-glow); }
+        .dot-amber { background: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.8); }
+        .dot-red { background: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.8); }
+        .dot-gray { background: rgba(255, 255, 255, 0.2); }
+
+        .pbar { 
+            height: 6px; 
+            background: rgba(0,0,0,0.6); 
+            border-radius: 3px; 
+            overflow: hidden; 
+        }
+        
+        .pbar-fill { 
+            height: 100%; 
+            transition: width 1s linear; 
+            border-radius: 3px; 
+            background: var(--acc); 
+        }
+
+        #terminal-el { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 12px; 
+            line-height: 1.6; 
+            color: rgba(255, 255, 255, 0.8); 
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+
+        /* Banners */
+        .ai-banner, .crash-banner, .challenge-banner { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 12px 20px; 
+            border-radius: 0.75rem; 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 11px; 
+            letter-spacing: .05em; 
+            font-weight: 700; 
+        }
+        .ai-banner { color: #d4ff00; background: rgba(212, 255, 0, 0.1); border: 1px solid rgba(212, 255, 0, 0.3); }
+        .crash-banner { color: #ef4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .challenge-banner { color: #f59e0b; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        /* Click Rings */
+        .click-ring { 
+            position: fixed; 
+            width: 30px; 
+            height: 30px; 
+            border: 2px solid var(--acc); 
+            border-radius: 50%; 
+            pointer-events: none; 
+            animation: cr .5s ease-out forwards; 
+            z-index: 9999; 
+            transform: translate(-50%, -50%); 
+        }
+        @keyframes cr { 
+            0% { transform: translate(-50%, -50%) scale(.5); opacity: 1; border-width: 3px; } 
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; border-width: 1px; } 
+        }
+
+        /* Toasts */
+        .toast { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 12px; 
+            background: rgba(15, 23, 42, 0.95); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 1rem; 
+            padding: 16px 20px; 
+            animation: toastin .3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); 
+            width: calc(100vw - 32px);
+            max-width: 320px;
+        }
+        @keyframes toastin { 
+            from { opacity: 0; transform: translateY(-20px) scale(0.95); } 
+            to { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+
+        /* Dialogs */
+        .type-dialog { 
+            position: fixed; 
+            inset: 0; 
+            z-index: 100; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(10px); 
+            padding: 16px;
+        }
+        
+        .type-box { 
+            width: 100%; 
+            max-width: 500px; 
+            background: rgba(15, 23, 42, 0.95); 
+            border: 1px solid var(--acc-glow); 
+            border-radius: 1.5rem; 
+            padding: 24px; 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.75); 
+        }
+        
+        .kbd-btn { 
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 0.5rem; 
+            color: rgba(255, 255, 255, 0.9); 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 12px; 
+            padding: 10px 16px; 
+            cursor: pointer; 
+            transition: all .2s; 
+            min-height: 44px;
+        }
+        
+        .kbd-btn:active { transform: scale(0.95); }
+        .kbd-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+
+        /* Diagnostics */
+        .diag-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 16px 0; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 12px; 
+        }
+        .diag-row:last-child { border-bottom: none; }
+
+        /* Mobile Specific Adjustments */
+        @media(max-width: 768px) {
+            .main-wrap { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+            .glass-card { padding: 16px; }
+            h2.text-3xl { font-size: 1.5rem; line-height: 2rem; }
+        }
+    </style>
+</head>
+
+<body x-data="app()" x-init="init()" :class="platform==='ig'?'theme-ig':'theme-tt'" class="h-screen flex flex-col overflow-hidden">
+
+    <!-- TOASTS -->
+    <div class="fixed top-safe right-4 mt-4 z-[100] flex flex-col gap-3 items-end w-full pr-4 pointer-events-none">
+        <template x-for="t in toasts" :key="t.id">
+            <div x-show="t.v" x-transition:leave="transition opacity duration-300" x-transition:leave-end="opacity-0"
+                 class="toast pointer-events-auto" :class="t.type==='ok'?'border-[var(--acc)] text-white':t.type==='err'?'border-red-500/50 text-red-400':'border-ice/50 text-ice'">
+                <div class="font-bold text-[11px] tracking-widest uppercase" x-text="t.title"></div>
+                <div class="mt-1.5 opacity-80 text-[12px] leading-snug" x-text="t.msg"></div>
+            </div>
+        </template>
+    </div>
+
+    <template x-for="r in rings" :key="r.id">
+        <div class="click-ring" :style="`left:${r.x}px;top:${r.y}px`"></div>
+    </template>
+
+    <!-- TYPE DIALOG -->
+    <div x-show="typeOpen" x-transition.opacity class="type-dialog" style="display:none">
+        <div class="type-box" @click.stop>
+            <div class="font-mono text-[11px] text-white/60 tracking-widest uppercase mb-5 flex justify-between items-center">
+                <span>Send Keys → @<span x-text="activeAcc||''" class="text-white font-bold"></span></span>
+                <button @click="typeOpen=false" class="hover:text-white p-2 -mr-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <input x-ref="typeInput" x-model="typeText" @keydown.enter="doType()" @keydown.escape="typeOpen=false"
+                   class="cfg-input mb-5" placeholder="Type text to send…" style="border-color:var(--acc)">
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button @click="doKey('Return')"     class="kbd-btn flex-1">↵ Enter</button>
+                <button @click="doKey('Escape')"     class="kbd-btn flex-1">Esc</button>
+                <button @click="doKey('Tab')"        class="kbd-btn flex-1">Tab</button>
+                <button @click="doKey('BackSpace')"  class="kbd-btn flex-1">⌫ Bksp</button>
+                <div class="w-full flex gap-2 mt-1">
+                    <button @click="doKey('ctrl+a')" class="kbd-btn flex-1">Ctrl+A</button>
+                    <button @click="doKey('ctrl+c')" class="kbd-btn flex-1">Ctrl+C</button>
+                    <button @click="doKey('ctrl+v')" class="kbd-btn flex-1">Ctrl+V</button>
+                    <button @click="doKey('ctrl+z')" class="kbd-btn flex-1">Ctrl+Z</button>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button @click="doType()" class="btn btn-theme flex-1 py-4 text-sm">Send Text</button>
+                <button @click="typeOpen=false" class="btn btn-ghost py-4 text-sm">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-1 min-h-0 main-wrap w-full">
+
+        <!-- SIDEBAR -->
+        <aside class="hidden md:flex desk-sidebar glass flex-col border-r border-white/10 z-20 w-[280px] shrink-0">
+            <div class="flex-none px-6 py-6 border-b border-white/10 pt-safe">
+                <div class="font-syne font-black text-3xl text-white tracking-tight">PWOLI<span style="color:var(--acc)">v5</span></div>
+                <div class="font-mono text-[10px] text-white/50 mt-1.5 tracking-[.2em] uppercase font-bold">Enterprise Command</div>
+            </div>
+
+            <!-- PLATFORM TOGGLE -->
+            <div class="flex-none p-4 border-b border-white/10 flex gap-2">
+                <button @click="switchPlatform('ig')" :class="platform==='ig'?'bg-fuchsia-600 text-white shadow-[0_0_15px_rgba(255,0,255,0.4)]':'bg-white/5 text-white/40 hover:bg-white/10'" 
+                    class="flex-1 py-3 rounded-lg font-syne font-bold text-xs uppercase transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-instagram text-lg"></i> IG
+                </button>
+                <button @click="switchPlatform('tt')" :class="platform==='tt'?'bg-cyan-500 text-black shadow-[0_0_15px_rgba(0,255,255,0.4)]':'bg-white/5 text-white/40 hover:bg-white/10'" 
+                    class="flex-1 py-3 rounded-lg font-syne font-bold text-xs uppercase transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-tiktok text-lg"></i> TT
+                </button>
+            </div>
+
+            <div class="flex-none p-4 border-b border-white/10 space-y-1.5">
+                <button @click="setView('overview')"     :class="view==='overview'?'active':''"      class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-gauge-high w-5 text-center text-lg"></i> Overview</button>
+                <button @click="setView('grid')"         :class="view==='grid'?'active':''"          class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-grid-2 w-5 text-center text-lg"></i> Live Grid</button>
+                <button @click="setView('all_logs')"     :class="view==='all_logs'?'active':''"      class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-terminal w-5 text-center text-lg"></i> All Logs</button>
+                <button @click="setView('config')"       :class="view==='config'?'active':''"        class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-sliders w-5 text-center text-lg"></i> Config</button>
+                <button @click="setView('selectors')"    :class="view==='selectors'?'active':''"     class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-crosshairs w-5 text-center text-lg"></i> Selectors</button>
+                <button @click="setView('bot_editor')"   :class="view==='bot_editor'?'active':''"    class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-file-code w-5 text-center text-lg"></i> Core Engine</button>
+                <button @click="setView('diagnostics')"  :class="view==='diagnostics'?'active':''"   class="nav-item w-full text-left flex items-center gap-4"><i class="fa-solid fa-stethoscope w-5 text-center text-lg"></i> Diagnostics</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 min-h-0 space-y-2">
+                <div class="font-mono text-[10px] text-white/40 tracking-[.2em] uppercase px-2 py-2 font-bold">Operatives (<span x-text="platform.toUpperCase()"></span>)</div>
+                <template x-for="(w,u) in workers" :key="u">
+                    <button @click="selectAcc(u)"
+                        class="w-full text-left px-4 py-3.5 rounded-xl border transition-all"
+                        :class="activeAcc===u && view==='worker'
+                            ? 'bg-[var(--acc-glow)] border-[var(--acc)] shadow-[0_0_20px_var(--acc-glow)]'
+                            : 'bg-transparent border-transparent hover:bg-white/5 hover:border-white/10'">
+                        <div class="flex items-center gap-3.5">
+                            <div class="dot flex-shrink-0" :class="statusDot(w.status)"></div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-syne font-bold text-[13px] text-white truncate">@<span x-text="u"></span></div>
+                                <div class="font-mono text-[10px] truncate mt-1 font-bold" :class="statusColor(w.status)" x-text="w.status"></div>
+                            </div>
+                            <div x-show="w.status==='SLEEPING' && w.sleep_pct>0" class="w-12 pbar" style="background:rgba(255,255,255,.15)">
+                                <div class="pbar-fill" :style="`width:${w.sleep_pct}%`"></div>
+                            </div>
+                        </div>
+                    </button>
+                </template>
+                <div x-show="Object.keys(workers).length===0" class="px-3 py-10 font-mono text-[11px] text-white/30 text-center tracking-widest leading-relaxed">
+                    NO ACCOUNTS<br>ADD IN CONFIG
+                </div>
+            </div>
+
+            <div class="flex-none p-5 border-t border-white/10 space-y-3 bg-black/30 pb-safe">
+                <button @click="doAction({action:'start_all'})" class="btn btn-theme w-full py-3.5 text-xs"><i class="fa-solid fa-rocket"></i> Deploy All</button>
+                <button @click="doAction({action:'stop_all'})"  class="btn btn-red w-full py-3.5 text-xs"><i class="fa-solid fa-power-off"></i> Kill All</button>
+                <button @click="doAction({action:'release_lock'})" class="btn btn-ghost w-full py-3 text-[10px]"><i class="fa-solid fa-unlock"></i> Release Lock</button>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="flex-1 flex flex-col min-h-0 overflow-hidden relative z-10 w-full">
+
+            <div x-show="view==='overview'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe">
+                <div class="mb-6 md:mb-8 mt-2 md:mt-0 flex items-center justify-between">
+                    <div>
+                        <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight"><span x-text="platform==='ig'?'Instagram':'TikTok'"></span> Fleet</h2>
+                        <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">Real-time mission status</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-mono text-[9px] text-white/40 tracking-widest uppercase mb-1 font-bold">Display Port</div>
+                        <div class="font-syne font-black text-xl text-white">Xvfb :<span x-text="platform==='ig'?'99':'100'"></span></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mb-6 md:mb-8">
+                    <div class="glass-card p-5 md:p-6">
+                        <div class="font-mono text-[10px] md:text-[11px] text-white/50 tracking-widest uppercase mb-3 font-bold">Running Nodes</div>
+                        <div class="font-syne font-black text-4xl md:text-5xl text-theme" x-text="Object.values(workers).filter(w=>w.status!=='STOPPED').length"></div>
+                        <div class="font-mono text-[10px] text-white/40 mt-3">of <span x-text="Object.keys(workers).length"></span> total</div>
+                    </div>
+                    <div class="glass-card p-5 md:p-6">
+                        <div class="font-mono text-[10px] md:text-[11px] text-white/50 tracking-widest uppercase mb-3 font-bold">Total Uploads</div>
+                        <div class="font-syne font-black text-4xl md:text-5xl text-theme" x-text="Object.values(workers).reduce((a,w)=>a+(w.stats?.success||0),0)"></div>
+                        <div class="font-mono text-[10px] text-white/40 mt-3">successfully posted</div>
+                    </div>
+                    <div class="glass-card p-5 md:p-6">
+                        <div class="font-mono text-[10px] md:text-[11px] text-white/50 tracking-widest uppercase mb-3 font-bold">Failures</div>
+                        <div class="font-syne font-black text-4xl md:text-5xl text-red-500" x-text="Object.values(workers).reduce((a,w)=>a+(w.stats?.failed||0),0)"></div>
+                        <div class="font-mono text-[10px] text-white/40 mt-3">skipped or errored</div>
+                    </div>
+                    <div class="glass-card p-5 md:p-6 border-amber-500/30">
+                        <div class="font-mono text-[10px] md:text-[11px] text-white/50 tracking-widest uppercase mb-3 font-bold">Engine Lock</div>
+                        <div class="font-syne font-black text-2xl md:text-3xl text-white mt-3 truncate" :class="engineOwner?'text-amber-400':'text-white/50'" x-text="engineOwner||'FREE'"></div>
+                        <div class="font-mono text-[10px] text-white/40 mt-3">current chrome owner</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
+                    <template x-for="(w,u) in workers" :key="u">
+                        <div class="glass-card p-5 md:p-6 cursor-pointer hover:border-[var(--acc)] transition-colors" @click="selectAcc(u)"
+                            :class="w.status==='CRASHED'?'border-red-500/60 shadow-[0_0_20px_rgba(239,68,68,0.25)]':''">
+                            <div class="flex items-start justify-between mb-5">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="dot" :class="statusDot(w.status)"></div>
+                                    <div>
+                                        <div class="font-syne font-bold text-white text-base md:text-lg tracking-tight">@<span x-text="u"></span></div>
+                                        <div class="font-mono text-[10px] md:text-[11px] mt-1.5 font-bold" :class="statusColor(w.status)" x-text="w.status"></div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button @click.stop="doAction({action:'start',username:u})" class="btn btn-ghost !p-3"><i class="fa-solid fa-play text-sm"></i></button>
+                                    <button @click.stop="doAction({action:'stop', username:u})" class="btn btn-red !p-3"><i class="fa-solid fa-stop text-sm"></i></button>
+                                    <button x-show="w.status==='CRASHED'" @click.stop="doAction({action:'restart',username:u})" class="btn btn-theme !p-3"><i class="fa-solid fa-rotate-right text-sm"></i></button>
+                                </div>
+                            </div>
+                            <div x-show="w.status==='CRASHED'" class="font-mono text-[11px] text-red-400 mb-4 flex items-center gap-2 font-bold bg-red-500/10 p-3 rounded-lg border border-red-500/30">
+                                <i class="fa-solid fa-triangle-exclamation text-base"></i> Process crashed.
+                            </div>
+                            <div x-show="w.status==='SLEEPING'" class="pbar mb-4" style="background:rgba(255,255,255,.15)">
+                                <div class="pbar-fill" :style="`width:${w.sleep_pct||0}%`"></div>
+                            </div>
+                            <div class="flex gap-3 pt-4 border-t border-white/10">
+                                <div class="text-center bg-black/30 px-3 py-2 rounded-lg border border-white/5 flex-1">
+                                    <div class="font-syne font-bold text-base text-theme" x-text="w.stats?.success||0"></div>
+                                    <div class="font-mono text-[9px] text-white/50 mt-1 font-bold">UP</div>
+                                </div>
+                                <div class="text-center bg-black/30 px-3 py-2 rounded-lg border border-white/5 flex-1">
+                                    <div class="font-syne font-bold text-base text-red-500" x-text="w.stats?.failed||0"></div>
+                                    <div class="font-mono text-[9px] text-white/50 mt-1 font-bold">FAIL</div>
+                                </div>
+                                <div class="text-center bg-black/30 px-3 py-2 rounded-lg border border-white/5 flex-[2]">
+                                    <div class="font-syne font-bold text-base text-white/80" x-text="w.uptime||'—'"></div>
+                                    <div class="font-mono text-[9px] text-white/50 mt-1 font-bold">UPTIME</div>
+                                </div>
+                                <div x-show="w.status==='SLEEPING'" class="flex items-center justify-center bg-white/5 px-4 py-2 rounded-lg border border-white/10 flex-[2]">
+                                    <div class="font-mono text-[12px] font-bold text-white/80" x-text="fmtTime(w.sleep_left||0)"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div x-show="view==='worker'" class="flex-1 flex flex-col min-h-0 w-full">
+                <div class="flex-none px-4 md:px-8 py-4 md:py-6 border-b border-white/10 glass z-10 pt-safe">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
+                        <div>
+                            <div class="font-syne font-black text-2xl md:text-3xl text-white tracking-tight break-all">
+                                <i :class="platform==='ig'?'fa-instagram':'fa-tiktok'" class="fa-brands mr-2 text-[var(--acc)]"></i>@<span x-text="activeAcc||''"></span>
+                            </div>
+                            <div class="flex items-center gap-3 mt-3 flex-wrap">
+                                <span class="font-mono text-[10px] md:text-[11px] text-white/60 bg-black/40 px-3 py-1.5 rounded-md border border-white/10 font-bold">UPTIME: <span class="text-white" x-text="activeW?.uptime||'—'"></span></span>
+                                <span class="badge md:text-[11px] px-3 py-1.5" :class="statusColor(activeW?.status)" x-text="activeW?.status||'—'"></span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 md:gap-3 w-full md:w-auto">
+                            <button x-show="activeW?.status==='CRASHED' || activeW?.status==='STOPPED'"
+                                @click="doAction({action:'restart',username:activeAcc})" class="btn btn-theme pulse flex-1 md:flex-none"><i class="fa-solid fa-rotate-right"></i> Restart</button>
+                            <button x-show="activeW?.status==='CHALLENGE' || activeW?.status==='ERROR PAUSE' || activeW?.status==='MANUAL OVERRIDE'"
+                                @click="doAction({action:'resume',username:activeAcc})" class="btn btn-theme pulse flex-1 md:flex-none"><i class="fa-solid fa-wand-magic-sparkles"></i> Resume</button>
+                            <button @click="doAction({action:'force_run',username:activeAcc})" class="btn btn-ghost border-amber-500/50 text-amber-400 flex-1 md:flex-none"><i class="fa-solid fa-bolt"></i> Wake</button>
+                            <button @click="doAction({action:'start',username:activeAcc})"   class="btn btn-ghost flex-1 md:flex-none"><i class="fa-solid fa-play"></i> Start</button>
+                            <button @click="doAction({action:'stop', username:activeAcc})"   class="btn btn-red flex-1 md:flex-none"><i class="fa-solid fa-stop"></i> Kill</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 md:gap-8 mt-5 pt-5 border-t border-white/10 flex-wrap">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-[11px] text-white/50 uppercase font-bold">Uploads</span>
+                            <span class="font-syne font-black text-xl text-[var(--acc)]" x-text="activeW?.stats?.success||0"></span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-[11px] text-white/50 uppercase font-bold">Fails</span>
+                            <span class="font-syne font-black text-xl text-red-500" x-text="activeW?.stats?.failed||0"></span>
+                        </div>
+                        <div class="ml-auto flex items-center gap-3 bg-black/30 px-4 py-2 rounded-xl border border-white/10">
+                            <span class="font-mono text-[11px] text-white/60 font-bold uppercase tracking-wider">Live Preview</span>
+                            <div class="toggle" :class="activeW?.preview_enabled?'on':''"
+                                @click="doAction({action:'toggle_preview',username:activeAcc})"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-none flex border-b border-white/10 px-4 md:px-8 gap-2 overflow-x-auto bg-black/50 hide-scrollbar">
+                    <button @click="tab='live'"     :class="tab==='live'?'active':''"     class="nav-item py-4 md:py-5 text-xs md:text-sm flex-1 md:flex-none text-center">Live View</button>
+                    <button @click="tab='logs'"     :class="tab==='logs'?'active':''"     class="nav-item py-4 md:py-5 text-xs md:text-sm flex-1 md:flex-none text-center">Terminal Logs</button>
+                </div>
+
+                <div class="flex-1 p-4 md:p-8 relative overflow-hidden flex">
+                    <div x-show="tab==='live'" class="flex-1 flex flex-col min-h-0 w-full" style="display:none">
+                        <div x-show="activeW?.status==='RENDERING'" class="ai-banner flex-none mb-4 shadow-xl">
+                            <div class="dot dot-theme pulse"></div>
+                            AI AGENT ACTIVELY CONTROLLING BROWSER
+                        </div>
+                        <div x-show="activeW?.status==='CRASHED'" class="crash-banner flex-none mb-4 shadow-xl">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i> PROCESS CRASHED - CHECK LOGS
+                        </div>
+                        <div x-show="activeW?.status==='MANUAL OVERRIDE'" class="challenge-banner flex-none mb-4 shadow-xl">
+                            <i class="fa-solid fa-hand text-lg"></i> MANUAL TAKEOVER ACTIVE. Click Resume when done.
+                        </div>
+
+                        <div id="stream-box" class="flex-1 relative overflow-hidden bg-black rounded-2xl border border-white/10 group min-h-0 shadow-2xl w-full"
+                            :class="['RENDERING','IN QUEUE','CHALLENGE','MANUAL OVERRIDE'].includes(activeW?.status) && activeW?.preview_enabled ? 'live-border' : ''">
+                            
+                            <!-- Controls: Always visible on mobile, hover on desktop -->
+                            <div class="absolute top-4 right-4 z-20 flex flex-wrap justify-end gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 max-w-[80%]">
+                                <button @click="typeOpen=true;$nextTick(()=>$refs.typeInput?.focus())" class="btn btn-ghost bg-black/80 backdrop-blur border-white/20 shadow-lg"><i class="fa-solid fa-keyboard"></i> Type</button>
+                                <button @click="doScroll('up')"   class="btn btn-ghost bg-black/80 backdrop-blur border-white/20 shadow-lg !px-4"><i class="fa-solid fa-arrow-up"></i></button>
+                                <button @click="doScroll('down')" class="btn btn-ghost bg-black/80 backdrop-blur border-white/20 shadow-lg !px-4"><i class="fa-solid fa-arrow-down"></i></button>
+                                <button @click="fsStream()"       class="btn btn-ghost bg-black/80 backdrop-blur border-white/20 shadow-lg !px-4"><i class="fa-solid fa-expand"></i></button>
+                            </div>
+
+                            <!-- NATIVE MJPEG STREAM (WITH TOUCH SUPPORT) -->
+                            <img id="live-img" 
+                                @click="onStreamClick($event)"
+                                @touchstart.prevent="onTouchStart($event)"
+                                class="w-full h-full object-contain cursor-crosshair"
+                                x-show="activeW?.preview_enabled && activeW?.status!=='STOPPED' && activeW?.status!=='CRASHED'"
+                                style="image-rendering:auto">
+
+                            <div x-show="activeW?.status==='SLEEPING'"
+                                class="absolute inset-0 flex flex-col items-center justify-center z-10 bg-black/85 backdrop-blur-lg">
+                                <i class="fa-solid fa-bed text-5xl text-white/20 mb-6"></i>
+                                <div class="font-mono font-bold text-5xl md:text-6xl text-white/50" style="text-shadow: 0 0 30px rgba(255,255,255,0.2);" x-text="fmtTime(activeW?.sleep_left||0)"></div>
+                                <div class="font-mono text-[11px] md:text-xs text-white/40 mt-4 tracking-[.2em] uppercase font-bold">RAM Saver Active</div>
+                                <button @click="doAction({action:'force_run',username:activeAcc})" class="btn btn-theme mt-10 py-4 px-8 text-sm"><i class="fa-solid fa-bolt"></i> Force Wake</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div x-show="tab==='logs'" class="flex-1 flex flex-col min-h-0 w-full" style="display:none">
+                        <div class="flex-1 flex flex-col border border-white/10 rounded-2xl overflow-hidden min-h-0 shadow-2xl bg-black/80 backdrop-blur-xl">
+                            <div class="flex-none flex items-center justify-between px-4 md:px-6 py-4 border-b border-white/10 bg-white/5">
+                                <span class="font-mono text-[11px] md:text-xs text-[var(--acc)] tracking-widest font-bold truncate pr-4"><i class="fa-solid fa-terminal mr-2"></i>SYS.LOG ▸ @<span x-text="activeAcc||''"></span></span>
+                                <div class="flex items-center gap-4 md:gap-6 shrink-0">
+                                    <div class="flex items-center gap-2 cursor-pointer" @click="autoScroll=!autoScroll">
+                                        <div class="toggle" :class="autoScroll?'on':''" style="transform:scale(.85)"></div>
+                                        <span class="font-mono text-[10px] text-white/50 uppercase tracking-widest font-bold hidden sm:inline">Auto-tail</span>
+                                    </div>
+                                    <button @click="doAction({action:'clear_logs',username:activeAcc})"
+                                        class="font-mono text-[10px] text-white/50 hover:text-red-400 tracking-widest uppercase font-bold transition p-2 -m-2"><i class="fa-solid fa-trash-can sm:mr-1 text-sm sm:text-xs"></i> <span class="hidden sm:inline">Purge</span></button>
+                                </div>
+                            </div>
+                            <!-- TERMINAL LOGS RENDER CONTAINER -->
+                            <div id="terminal-el" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE GRID -->
+            <div x-show="view==='grid'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe" style="display:none">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 mt-2 md:mt-0">
+                    <div>
+                        <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight">Live Grid</h2>
+                        <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">All operatives simultaneously</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-black/40 p-2.5 rounded-xl border border-white/10 self-start sm:self-auto">
+                        <span class="font-mono text-[10px] text-white/50 font-bold ml-2">COLS</span>
+                        <template x-for="n in [1,2,3,4]" :key="n">
+                            <button @click="gridCols=n"
+                                :class="gridCols===n?'bg-[var(--acc)] text-black font-bold shadow-[0_0_10px_var(--acc-glow)]':'text-white/50 hover:text-white hover:bg-white/10'"
+                                class="font-mono text-[12px] w-8 h-8 rounded-lg transition-all flex items-center justify-center" x-text="n"></button>
+                        </template>
+                    </div>
+                </div>
+                <div class="grid gap-4 md:gap-6" :style="`grid-template-columns:repeat(${window.innerWidth < 640 ? Math.min(gridCols, 2) : gridCols},minmax(0,1fr))`">
+                    <template x-for="(w,u) in workers" :key="u">
+                        <div class="preview-cell group cursor-pointer rounded-2xl" @click="selectAcc(u)"
+                            :class="w.status==='RENDERING'?'live-border':['CHALLENGE', 'MANUAL OVERRIDE'].includes(w.status)?'border-amber-500/80 shadow-[0_0_20px_rgba(245,158,11,0.5)]':''">
+                            <!-- NATIVE MJPEG STREAM FOR GRID -->
+                            <img :id="'gf-'+u" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                                x-show="w.status!=='STOPPED' && w.preview_enabled">
+                            <div x-show="w.status==='SLEEPING'"
+                                class="absolute inset-0 flex flex-col items-center justify-center bg-black/85 backdrop-blur-md">
+                                <i class="fa-solid fa-bed text-3xl text-white/30 mb-3"></i>
+                                <span class="font-mono font-bold text-2xl text-white/50" x-text="fmtTime(w.sleep_left||0)"></span>
+                            </div>
+                            <div x-show="w.status==='STOPPED'"
+                                class="absolute inset-0 flex items-center justify-center bg-black/90">
+                                <span class="font-mono text-[11px] text-white/30 font-bold tracking-[.2em]">OFFLINE</span>
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 px-4 py-3 flex items-center justify-between z-10 bg-gradient-to-t from-black via-black/80 to-transparent">
+                                <span class="font-syne font-bold text-[13px] text-white drop-shadow-lg truncate pr-2">@<span x-text="u"></span></span>
+                                <span class="badge text-[9px] shrink-0" :class="statusColor(w.status)" x-text="w.status"></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- ALL LOGS -->
+            <div x-show="view==='all_logs'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe" style="display:none">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 mt-2 md:mt-0">
+                    <div>
+                        <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight">All Logs</h2>
+                        <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">System-wide terminal output</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-black/40 p-2.5 rounded-xl border border-white/10 self-start sm:self-auto">
+                        <span class="font-mono text-[10px] text-white/50 font-bold ml-2">COLS</span>
+                        <template x-for="n in [1,2,3]" :key="n">
+                            <button @click="termCols=n"
+                                :class="termCols===n?'bg-[var(--acc)] text-black font-bold shadow-[0_0_10px_var(--acc-glow)]':'text-white/50 hover:text-white hover:bg-white/10'"
+                                class="font-mono text-[12px] w-8 h-8 rounded-lg transition-all flex items-center justify-center" x-text="n"></button>
+                        </template>
+                    </div>
+                </div>
+                <div class="grid gap-4 md:gap-6" :style="`grid-template-columns:repeat(${window.innerWidth < 768 ? 1 : termCols},minmax(0,1fr))`"
+                    style="min-height:600px">
+                    <template x-for="(w,u) in workers" :key="u">
+                        <div class="flex flex-col border border-white/10 rounded-2xl overflow-hidden shadow-2xl bg-black/80 backdrop-blur-xl" style="min-height:400px;">
+                            <div class="flex-none flex items-center gap-3.5 px-5 py-4 border-b border-white/10 bg-white/5">
+                                <div class="dot" :class="statusDot(w.status)"></div>
+                                <span class="font-mono text-[11px] text-white/70 tracking-widest font-bold truncate">@<span x-text="u"></span></span>
+                            </div>
+                            <div :id="'tl-'+u" class="flex-1 overflow-y-auto p-5 font-mono text-[11px] text-white/70 space-y-1.5 leading-relaxed overscroll-touch"></div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- CONFIG -->
+            <div x-show="view==='config'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe" style="display:none">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 glass-card p-5 md:p-8 mt-2 md:mt-0">
+                        <div>
+                            <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight"><span x-text="platform==='ig'?'Instagram':'TikTok'"></span> Config</h2>
+                            <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">Manage fleet parameters</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 w-full sm:w-auto">
+                            <button @click="addAcc()" class="btn btn-ghost flex-1 sm:flex-none py-3.5 px-6"><i class="fa-solid fa-plus"></i> Add Node</button>
+                            <button @click="saveCfg()" class="btn btn-theme flex-1 sm:flex-none py-3.5 px-8"><i class="fa-solid fa-floppy-disk"></i> Save & Reload</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 md:space-y-8">
+                        <template x-for="(a,i) in cfgAccs" :key="i">
+                            <div class="glass-card p-5 md:p-8 relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1.5 h-full" :class="a.enabled?'bg-[var(--acc)]':'bg-white/20'"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 pl-2">
+                                    <span class="font-syne font-black text-xl md:text-2xl text-white tracking-tight break-all">
+                                        <i class="fa-solid fa-user-astronaut mr-3 text-white/30"></i>
+                                        <span x-text="a.username?'@'+a.username:'New Account'"></span>
+                                    </span>
+                                    <button @click="cfgAccs.splice(i,1)" class="btn btn-red self-start sm:self-auto"><i class="fa-solid fa-trash-can"></i> Remove</button>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 pl-2">
+                                    <div>
+                                        <label class="cfg-label">Username</label>
+                                        <input x-model="a.username" class="cfg-input" placeholder="username">
+                                    </div>
+                                    <div>
+                                        <label class="cfg-label">Password</label>
+                                        <input x-model="a.password" type="password" class="cfg-input" placeholder="••••••••">
+                                    </div>
+                                    <div>
+                                        <label class="cfg-label">Gemini API Key</label>
+                                        <input x-model="a.gemini_api_key" type="password" class="cfg-input" placeholder="AIza…">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="cfg-label">Source Accounts (comma-separated)</label>
+                                        <input x-model="a.source_accounts" class="cfg-input" placeholder="account1, account2, account3">
+                                    </div>
+                                    <div>
+                                        <label class="cfg-label">Proxy (optional)</label>
+                                        <input x-model="a.proxy" class="cfg-input" placeholder="http://host:port or socks5://…">
+                                    </div>
+                                    <div>
+                                        <label class="cfg-label">Max Downloads / Scrape</label>
+                                        <input x-model.number="a.max_reels" type="number" min="1" max="200" class="cfg-input" placeholder="30">
+                                    </div>
+                                    <div>
+                                        <label class="cfg-label">Repost Interval (seconds)</label>
+                                        <input x-model.number="a.repost_interval" type="number" min="60" class="cfg-input" placeholder="3600">
+                                    </div>
+                                    <div>
+                                        <label class="cfg-label">Caption Mode</label>
+                                        <select x-model="a.caption_mode" class="cfg-input">
+                                            <option value="ai_generated">AI Generated (Gemini 3.1)</option>
+                                            <option value="custom">Custom Prompt</option>
+                                            <option value="none">No Caption</option>
+                                        </select>
+                                    </div>
+                                    <div x-show="a.caption_mode!=='none'" class="md:col-span-2 lg:col-span-3">
+                                        <label class="cfg-label">Custom AI Prompt (HSAC Framework)</label>
+                                        <textarea x-model="a.custom_prompt" rows="5" class="cfg-input" style="resize:vertical"
+                                            placeholder="Your AI prompt… Last line must be MOVIE_TITLE:[name]"></textarea>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="cfg-label">Extra Hashtags (comma-separated)</label>
+                                        <input x-model="a.hashtags" class="cfg-input" placeholder="#movies, #viral, #fyp">
+                                    </div>
+                                    <div class="md:col-span-2 lg:col-span-3">
+                                        <label class="cfg-label">Audience Target (Demographic)</label>
+                                        <input x-model="a.audience_target" class="cfg-input" placeholder="e.g., 18-34, Global, movie fans">
+                                    </div>
+                                    <div class="md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row gap-4 justify-center bg-black/30 p-5 rounded-xl border border-white/10">
+                                        <div class="flex-1 flex items-center justify-between sm:justify-center gap-4">
+                                            <label class="cfg-label !mb-0">AI High-Level Thinking</label>
+                                            <div class="flex items-center gap-3 cursor-pointer" @click="a.use_thinking=!a.use_thinking">
+                                                <div class="toggle" :class="a.use_thinking?'on':''"></div>
+                                                <span class="font-mono text-[11px] font-bold w-16" :class="a.use_thinking?'text-[var(--acc)]':'text-white/40'"
+                                                    x-text="a.use_thinking?'ENABLED':'DISABLED'"></span>
+                                            </div>
+                                        </div>
+                                        <div class="h-px w-full sm:h-auto sm:w-px bg-white/10"></div>
+                                        <div class="flex-1 flex items-center justify-between sm:justify-center gap-4">
+                                            <label class="cfg-label !mb-0">Node Status</label>
+                                            <div class="flex items-center gap-3 cursor-pointer" @click="a.enabled=!a.enabled">
+                                                <div class="toggle" :class="a.enabled?'on':''"></div>
+                                                <span class="font-mono text-[11px] font-bold w-16" :class="a.enabled?'text-[var(--acc)]':'text-white/40'"
+                                                    x-text="a.enabled?'ACTIVE':'DISABLED'"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div x-show="cfgAccs.length===0"
+                        class="glass-card p-10 md:p-20 flex flex-col items-center justify-center text-center mt-6 border-dashed border-2 border-white/20">
+                        <i class="fa-solid fa-server text-5xl text-white/20 mb-5"></i>
+                        <h3 class="font-syne font-bold text-2xl text-white mb-3">No Nodes Configured</h3>
+                        <p class="font-mono text-[11px] md:text-xs text-white/50 mb-8 max-w-md leading-relaxed">Add your first account to begin automation.</p>
+                        <button @click="addAcc()" class="btn btn-theme py-4 px-10 text-sm">Add First Account</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SELECTORS -->
+            <div x-show="view==='selectors'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe" style="display:none">
+                <div class="max-w-5xl mx-auto h-full flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 glass-card p-5 md:p-8 shrink-0 mt-2 md:mt-0">
+                        <div>
+                            <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight">UI Selectors</h2>
+                            <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">selectors.json</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 w-full sm:w-auto">
+                            <button @click="loadSel()" class="btn btn-ghost flex-1 sm:flex-none py-3.5 px-6"><i class="fa-solid fa-rotate-left"></i> Revert</button>
+                            <button @click="saveSel()" class="btn btn-theme flex-1 sm:flex-none py-3.5 px-8"><i class="fa-solid fa-floppy-disk"></i> Save Map</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 glass-card p-4 md:p-8 flex flex-col min-h-[600px]">
+                        <div class="bg-black/60 p-4 md:p-5 rounded-xl text-[11px] md:text-xs font-mono text-white/60 mb-5 border border-white/10 shrink-0 leading-relaxed">
+                            <span class="text-amber-400 font-bold">WARNING:</span> This is the raw JSON array map used for fallback XPaths. Ensure syntax is 100% correct before saving.
+                        </div>
+                        <textarea x-model="selText" class="flex-1 w-full bg-black/90 border border-white/10 rounded-xl p-5 md:p-6 font-mono text-[13px] md:text-sm text-green-400 focus:outline-none focus:border-[var(--acc)] transition-colors resize-none shadow-inner" spellcheck="false"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOT EDITOR -->
+            <div x-show="view==='bot_editor'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe" style="display:none">
+                <div class="max-w-5xl mx-auto h-full flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 glass-card p-5 md:p-8 shrink-0 mt-2 md:mt-0">
+                        <div>
+                            <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight">Core Engine</h2>
+                            <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">bot.py (OTA Updates)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 w-full sm:w-auto">
+                            <button @click="loadBot()" class="btn btn-ghost flex-1 sm:flex-none py-3.5 px-6"><i class="fa-solid fa-rotate-left"></i> Revert</button>
+                            <button @click="saveBot()" class="btn btn-theme flex-1 sm:flex-none py-3.5 px-8"><i class="fa-solid fa-floppy-disk"></i> Save & Deploy</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 glass-card p-4 md:p-8 flex flex-col min-h-[600px]">
+                        <div class="bg-black/60 p-4 md:p-5 rounded-xl text-[11px] md:text-xs font-mono text-white/60 mb-5 border border-white/10 shrink-0 leading-relaxed">
+                            <span class="text-red-400 font-bold">DANGER ZONE:</span> Editing the core Python engine directly. A backup (.bak) will be created automatically upon saving.
+                        </div>
+                        <textarea x-model="botText" class="flex-1 w-full bg-black/90 border border-white/10 rounded-xl p-5 md:p-6 font-mono text-[13px] md:text-sm text-blue-400 focus:outline-none focus:border-[var(--acc)] transition-colors resize-none shadow-inner" spellcheck="false"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAGNOSTICS -->
+            <div x-show="view==='diagnostics'" class="flex-1 overflow-y-auto p-4 md:p-8 pt-safe" style="display:none">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8 glass-card p-5 md:p-8 mt-2 md:mt-0">
+                        <div>
+                            <h2 class="font-syne font-black text-2xl md:text-4xl text-white tracking-tight">System Diagnostics</h2>
+                            <p class="font-mono text-[11px] md:text-xs text-white/50 mt-2 tracking-widest uppercase font-bold">Environment health check</p>
+                        </div>
+                        <button @click="loadDiag()" class="btn btn-ghost py-3.5 px-8 w-full sm:w-auto"><i class="fa-solid fa-rotate"></i> Run Check</button>
+                    </div>
+
+                    <div class="glass-card p-4 md:p-8 space-y-3">
+                        <template x-for="(val,key) in diag" :key="key">
+                            <div class="diag-row bg-black/30 px-5 py-4 rounded-xl border border-white/10 flex-wrap gap-3">
+                                <span class="font-mono text-[11px] md:text-xs text-white/70 uppercase tracking-widest font-bold" x-text="key"></span>
+                                <span class="font-mono text-[11px] md:text-xs font-bold px-4 py-1.5 rounded-md bg-black/60 border border-white/10 break-all"
+                                    :class="val===true?'text-[var(--acc)] border-[var(--acc-glow)]':val===false?'text-red-400 border-red-500/40':typeof val==='string' && val.length>0?'text-ice border-ice/40':'text-white/40'"
+                                    x-text="val===true?'✓ OK':val===false?'✗ NOT FOUND':val||'—'"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="mob-nav md:hidden fixed bottom-0 left-0 right-0 z-50 glass border-t border-white/10 flex justify-around items-center pb-safe pt-2 px-2">
+        <button @click="setView('overview')"    :class="view==='overview'?'text-[var(--acc)]':'text-white/50'"    class="flex flex-col items-center gap-1.5 p-3 transition-colors flex-1 active:scale-95">
+            <i class="fa-solid fa-gauge-high text-xl"></i><span class="font-mono text-[9px] tracking-widest font-bold">HOME</span>
+        </button>
+        <button @click="setView('grid')"        :class="view==='grid'?'text-[var(--acc)]':'text-white/50'"        class="flex flex-col items-center gap-1.5 p-3 transition-colors flex-1 active:scale-95">
+            <i class="fa-solid fa-grid-2 text-xl"></i><span class="font-mono text-[9px] tracking-widest font-bold">GRID</span>
+        </button>
+        <button @click="setView('all_logs')"   :class="view==='all_logs'?'text-[var(--acc)]':'text-white/50'"   class="flex flex-col items-center gap-1.5 p-3 transition-colors flex-1 active:scale-95">
+            <i class="fa-solid fa-terminal text-xl"></i><span class="font-mono text-[9px] tracking-widest font-bold">LOGS</span>
+        </button>
+        <button @click="setView('config')"      :class="view==='config'?'text-[var(--acc)]':'text-white/50'"      class="flex flex-col items-center gap-1.5 p-3 transition-colors flex-1 active:scale-95">
+            <i class="fa-solid fa-sliders text-xl"></i><span class="font-mono text-[9px] tracking-widest font-bold">CFG</span>
+        </button>
+        <button @click="setView('bot_editor')"  :class="view==='bot_editor'?'text-[var(--acc)]':'text-white/50'"  class="flex flex-col items-center gap-1.5 p-3 transition-colors flex-1 active:scale-95">
+            <i class="fa-solid fa-file-code text-xl"></i><span class="font-mono text-[9px] tracking-widest font-bold">CODE</span>
+        </button>
+    </nav>
+
+    <script>
+        function app() {
+            return {
+                platform: 'ig',
+                view: 'overview', 
+                activeAcc: null, 
+                tab: 'live',
+                autoScroll: true, 
+                gridCols: 3, 
+                termCols: 2,
+                typeOpen: false, 
+                typeText: '', 
+                selText: '', 
+                botText: '',
+                workers: {}, 
+                lastIdx: {}, 
+                engineOwner: '',
+                toasts: [], 
+                toastId: 0, 
+                rings: [], 
+                ringId: 0,
+                cfgAccs: [], 
+                diag: {}, 
+                streamTick: null, 
+                gridTick: null,
+
+                init() {
+                    this.poll();
+                    setInterval(() => this.poll(), 1000);
+                    this.$watch('view', () => this.onViewChange());
+                    this.$watch('tab', () => this.checkStream());
+                    this.$watch('activeAcc', () => this.checkStream());
+                    this.toast('PWOLI v5', 'Dual-Core Command Center Online', 'ok');
+                },
+
+                switchPlatform(p) {
+                    this.platform = p;
+                    this.activeAcc = null;
+                    this.workers = {};
+                    this.lastIdx = {};
+                    const term = document.getElementById('terminal-el');
+                    if(term) term.innerHTML = '';
+                    this.onViewChange();
+                    this.toast('SWITCHED', `Now viewing ${p.toUpperCase()} Fleet`, 'ok');
+                },
+
+                onViewChange() {
+                    this.checkStream();
+                    if (this.view === 'config') this.loadCfg();
+                    if (this.view === 'selectors') this.loadSel();
+                    if (this.view === 'bot_editor') this.loadBot();
+                    if (this.view === 'grid') this.startGrid();
+                    else this.stopGrid();
+                    if (this.view === 'diagnostics') this.loadDiag();
+                    if (this.view !== 'worker') this.activeAcc = null;
+                },
+
+                async poll() {
+                    try {
+                        const r = await fetch('/api/status', {
+                            method: 'POST', 
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ platform: this.platform, active_account: this.activeAcc, last_indices: this.lastIdx }),
+                        });
+                        const d = await r.json();
+                        this.engineOwner = d.engine_owner || '';
+
+                        for (const [u, wd] of Object.entries(d.workers || {})) {
+                            if (!this.workers[u]) this.workers[u] = {};
+                            Object.assign(this.workers[u], wd);
+                            
+                            if (wd.new_logs?.length) {
+                                this.appendLogs(u, wd.new_logs);
+                            }
+                            this.lastIdx[u] = wd.next_idx;
+                        }
+                    } catch (e) {}
+                },
+
+                appendLogs(u, lines) {
+                    if (this.activeAcc === u) {
+                        const el = document.getElementById('terminal-el');
+                        if (el) {
+                            let html = "";
+                            lines.forEach(l => { html += `<div class="log-line">${this.ansi(l)}</div>`; });
+                            el.insertAdjacentHTML('beforeend', html);
+                            while (el.children.length > 3000) el.removeChild(el.firstChild);
+                            if (this.autoScroll) el.scrollTop = el.scrollHeight;
+                        }
+                    }
+                    const elAll = document.getElementById('tl-' + u);
+                    if (elAll) {
+                        let html = "";
+                        lines.forEach(l => { html += `<div class="log-line">${this.ansi(l)}</div>`; });
+                        elAll.insertAdjacentHTML('beforeend', html);
+                        while (elAll.children.length > 500) elAll.removeChild(elAll.firstChild);
+                        elAll.scrollTop = elAll.scrollHeight;
+                    }
+                },
+
+                ansi(text) {
+                    let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    if (html.includes('INFO')) html = `<span style="color:#22d3ee">${html}</span>`;
+                    else if (html.includes('OK') || html.includes('success')) html = `<span style="color:#4ade80">${html}</span>`;
+                    else if (html.includes('WARN')) html = `<span style="color:#fbbf24">${html}</span>`;
+                    else if (html.includes('ERROR') || html.includes('CRITICAL') || html.includes('CRASH')) html = `<span style="color:#f87171">${html}</span>`;
+                    
+                    return html.replace(/\033\[[0-9;]*m/g, '');
+                },
+
+                checkStream() {
+                    const img = document.getElementById('live-img');
+                    if (img) img.src = ''; 
+                    
+                    if (this.activeAcc && this.view === 'worker' && this.tab === 'live') {
+                        const w = this.workers[this.activeAcc];
+                        if (w && w.preview_enabled && w.status !== 'STOPPED' && w.status !== 'CRASHED') {
+                            setTimeout(() => {
+                                const img = document.getElementById('live-img');
+                                if (img) img.src = `/api/stream/${this.platform}/${this.activeAcc}?t=${Date.now()}`;
+                            }, 50);
+                        }
+                    }
+                },
+
+                startGrid() {
+                    for (const u of Object.keys(this.workers)) {
+                        const w = this.workers[u];
+                        if (w && w.status !== 'STOPPED' && w.status !== 'CRASHED' && w.preview_enabled) {
+                            const el = document.getElementById('gf-' + u);
+                            if (el && !el.src.includes('/api/stream/')) {
+                                el.src = `/api/stream/${this.platform}/${u}?t=${Date.now()}`;
+                            }
+                        }
+                    }
+                },
+
+                stopGrid() {
+                    for (const u of Object.keys(this.workers)) {
+                        const el = document.getElementById('gf-' + u);
+                        if (el) el.src = '';
+                    }
+                },
+
+                setView(v) {
+                    this.view = v;
+                    if (window.innerWidth < 768) window.scrollTo(0, 0);
+                },
+
+                selectAcc(u) {
+                    this.activeAcc = u;
+                    this.view = 'worker';
+                    this.tab = 'live';
+                    setTimeout(() => {
+                        const term = document.getElementById('terminal-el');
+                        const source = document.getElementById('tl-' + u);
+                        if (term && source) {
+                            term.innerHTML = source.innerHTML;
+                            term.scrollTop = term.scrollHeight;
+                        }
+                    }, 50);
+                },
+
+                get activeW() { 
+                    return this.activeAcc ? this.workers[this.activeAcc] : null; 
+                },
+
+                async doAction(body) {
+                    body.platform = this.platform;
+                    try {
+                        const r = await fetch('/api/action', {
+                            method: 'POST', 
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(body),
+                        });
+                        const d = await r.json();
+                        if (d.success) {
+                            this.toast(body.action?.toUpperCase(), body.username ? `@${body.username}` : 'Fleet', 'ok');
+                            if (body.action === 'clear_logs') {
+                                const term = document.getElementById('terminal-el');
+                                const source = document.getElementById('tl-' + body.username);
+                                if (term) term.innerHTML = '';
+                                if (source) source.innerHTML = '';
+                                this.lastIdx[body.username] = 0;
+                            }
+                        }
+                        else this.toast('ERROR', d.error || 'Failed', 'err');
+                    } catch (e) { 
+                        this.toast('NETWORK', e.message, 'err'); 
+                    }
+                },
+
+                onTouchStart(e) {
+                    if (!this.activeAcc) return;
+                    const touch = e.touches[0];
+                    this.processClick(touch.clientX, touch.clientY, e.currentTarget);
+                },
+                
+                onStreamClick(e) {
+                    if (!this.activeAcc) return;
+                    this.processClick(e.clientX, e.clientY, e.currentTarget);
+                },
+                
+                processClick(clientX, clientY, imgTarget) {
+                    const id = this.ringId++;
+                    this.rings.push({ id, x: clientX, y: clientY });
+                    setTimeout(() => { this.rings = this.rings.filter(r => r.id !== id); }, 500);
+
+                    const rect = imgTarget.getBoundingClientRect();
+                    const imgRatio = 1920 / 1080;
+                    const containerRatio = rect.width / rect.height;
+                    
+                    let renderWidth, renderHeight, offsetX, offsetY;
+                    
+                    if (containerRatio > imgRatio) {
+                        renderHeight = rect.height;
+                        renderWidth = renderHeight * imgRatio;
+                        offsetX = (rect.width - renderWidth) / 2;
+                        offsetY = 0;
+                    } else {
+                        renderWidth = rect.width;
+                        renderHeight = renderWidth / imgRatio;
+                        offsetX = 0;
+                        offsetY = (rect.height - renderHeight) / 2;
+                    }
+                    
+                    const clickX = clientX - rect.left - offsetX;
+                    const clickY = clientY - rect.top - offsetY;
+                    
+                    if (clickX < 0 || clickX > renderWidth || clickY < 0 || clickY > renderHeight) return;
+                    
+                    const x = Math.round((clickX / renderWidth) * 1920);
+                    const y = Math.round((clickY / renderHeight) * 1080);
+
+                    fetch('/api/click', { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json' }, 
+                        body: JSON.stringify({ platform: this.platform, username: this.activeAcc, x, y }) 
+                    }).catch(()=>{});
+                },
+
+                doScroll(dir) {
+                    if (!this.activeAcc) return;
+                    fetch('/api/scroll', { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json' }, 
+                        body: JSON.stringify({ platform: this.platform, username: this.activeAcc, direction: dir, amount: 5 }) 
+                    }).catch(()=>{});
+                },
+
+                doType() {
+                    if (!this.typeText || !this.activeAcc) return;
+                    fetch('/api/type', { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json' }, 
+                        body: JSON.stringify({ platform: this.platform, username: this.activeAcc, text: this.typeText }) 
+                    }).catch(()=>{});
+                    this.typeText = '';
+                    this.typeOpen = false;
+                    this.toast('SENT', 'Keystrokes dispatched', 'ok');
+                },
+
+                doKey(key) {
+                    if (!this.activeAcc) return;
+                    fetch('/api/key', { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json' }, 
+                        body: JSON.stringify({ platform: this.platform, username: this.activeAcc, key }) 
+                    }).catch(()=>{});
+                },
+
+                fsStream() {
+                    const el = document.getElementById('stream-box');
+                    if (!document.fullscreenElement) el?.requestFullscreen?.();
+                    else document.exitFullscreen?.();
+                },
+
+                async loadCfg() {
+                    try {
+                        const r = await fetch('/api/config/' + this.platform + '?t=' + Date.now());
+                        const d = await r.json();
+                        if (d.success) {
+                            const parsed = JSON.parse(d.config || '[]');
+                            this.cfgAccs = parsed.map(a => ({
+                                username: a.username || '',
+                                password: a.password || '',
+                                gemini_api_key: a.gemini_api_key || '',
+                                source_accounts: Array.isArray(a.source_accounts) ? a.source_accounts.join(', ') : (a.source_accounts || ''),
+                                proxy: a.proxy || '',
+                                max_reels: a.max_reels ?? 30,
+                                repost_interval: a.repost_interval ?? 3600,
+                                caption_mode: a.caption_mode || 'ai_generated',
+                                custom_prompt: a.custom_prompt || a.caption_template || '',
+                                hashtags: a.hashtags || '',
+                                audience_target: a.audience_target || '',
+                                use_thinking: a.use_thinking ?? false,
+                                enabled: a.enabled !== false,
+                            }));
+                        }
+                    } catch (e) { 
+                        this.toast('CONFIG ERROR', e.message, 'err'); 
+                    }
+                },
+
+                addAcc() {
+                    this.cfgAccs.push({
+                        username: '', password: '', gemini_api_key: '',
+                        source_accounts: '', proxy: '',
+                        max_reels: 30, repost_interval: 3600,
+                        caption_mode: 'ai_generated', custom_prompt: '',
+                        hashtags: '', audience_target: '', use_thinking: false, enabled: true,
+                    });
+                },
+
+                async saveCfg() {
+                    const cfg = this.cfgAccs.map(a => ({
+                        username: a.username,
+                        password: a.password,
+                        gemini_api_key: a.gemini_api_key,
+                        source_accounts: a.source_accounts,
+                        proxy: a.proxy,
+                        max_reels: a.max_reels,
+                        repost_interval: a.repost_interval,
+                        caption_mode: a.caption_mode,
+                        custom_prompt: a.custom_prompt,
+                        hashtags: a.hashtags,
+                        audience_target: a.audience_target,
+                        use_thinking: a.use_thinking,
+                        enabled: a.enabled,
+                    }));
+                    try {
+                        const r = await fetch('/api/config/' + this.platform, { 
+                            method: 'POST', 
+                            headers: { 'Content-Type': 'application/json' }, 
+                            body: JSON.stringify({ config: JSON.stringify(cfg) }) 
+                        });
+                        const d = await r.json();
+                        d.success ? this.toast('SAVED', 'Config updated', 'ok') : this.toast('SAVE FAILED', d.error || '', 'err');
+                    } catch (e) { 
+                        this.toast('NETWORK', e.message, 'err'); 
+                    }
+                },
+
+                async loadSel() {
+                    try {
+                        const r = await fetch('/api/selectors/' + this.platform + '?t=' + Date.now());
+                        const d = await r.json();
+                        if (d.success) this.selText = d.selectors;
+                    } catch (e) { 
+                        this.toast('SELECTOR ERROR', e.message, 'err'); 
+                    }
+                },
+
+                async saveSel() {
+                    try {
+                        JSON.parse(this.selText);
+                        const r = await fetch('/api/selectors/' + this.platform, { 
+                            method: 'POST', 
+                            headers: { 'Content-Type': 'application/json' }, 
+                            body: JSON.stringify({ selectors: this.selText }) 
+                        });
+                        const d = await r.json();
+                        d.success ? this.toast('SAVED', 'Selector map updated', 'ok') : this.toast('SAVE FAILED', d.error || '', 'err');
+                    } catch (e) { 
+                        this.toast('JSON ERROR', 'Invalid JSON syntax', 'err'); 
+                    }
+                },
+
+                async loadBot() {
+                    try {
+                        const r = await fetch('/api/bot_script/' + this.platform + '?t=' + Date.now());
+                        const d = await r.json();
+                        if (d.success) this.botText = d.script;
+                    } catch (e) { 
+                        this.toast('SCRIPT ERROR', e.message, 'err'); 
+                    }
+                },
+
+                async saveBot() {
+                    if (!confirm("WARNING: You are modifying the core engine. Are you sure?")) return;
+                    try {
+                        const r = await fetch('/api/bot_script/' + this.platform, { 
+                            method: 'POST', 
+                            headers: { 'Content-Type': 'application/json' }, 
+                            body: JSON.stringify({ script: this.botText }) 
+                        });
+                        const d = await r.json();
+                        if (d.success) {
+                            this.toast('SAVED', 'Core Engine updated. Restart nodes to apply.', 'ok');
+                        } else {
+                            this.toast('SAVE FAILED', d.error || '', 'err');
+                        }
+                    } catch (e) { 
+                        this.toast('NETWORK', e.message, 'err'); 
+                    }
+                },
+
+                async loadDiag() {
+                    try {
+                        const r = await fetch('/api/diagnostics/' + this.platform + '?t=' + Date.now());
+                        this.diag = await r.json();
+                    } catch (e) { 
+                        this.toast('DIAG ERROR', e.message, 'err'); 
+                    }
+                },
+
+                statusColor(s) {
+                    const m = {
+                        'RENDERING': 'text-[var(--acc)]', 
+                        'IN QUEUE': 'text-white/50',
+                        'SLEEPING': 'text-white/60', 
+                        'ERROR PAUSE': 'text-red-400',
+                        'MANUAL OVERRIDE': 'text-amber-400', 
+                        'CHALLENGE': 'text-amber-400',
+                        'CRASHED': 'text-red-400', 
+                        'STOPPED': 'text-white/30',
+                    };
+                    return m[s] || 'text-white/40';
+                },
+
+                statusDot(s) {
+                    const m = {
+                        'RENDERING': 'dot-theme pulse', 
+                        'IN QUEUE': 'dot-gray',
+                        'SLEEPING': 'dot-gray', 
+                        'ERROR PAUSE': 'dot-red pulse',
+                        'MANUAL OVERRIDE': 'dot-amber pulse', 
+                        'CHALLENGE': 'dot-amber pulse',
+                        'CRASHED': 'dot-red pulse', 
+                        'STOPPED': 'dot-gray',
+                    };
+                    return m[s] || 'dot-gray';
+                },
+
+                toast(title, msg, type = 'ok') {
+                    const id = this.toastId++;
+                    this.toasts.push({ id, title, msg, type, v: true });
+                    setTimeout(() => {
+                        const t = this.toasts.find(x => x.id === id);
+                        if (t) t.v = false;
+                        setTimeout(() => { 
+                            this.toasts = this.toasts.filter(x => x.id !== id); 
+                        }, 300);
+                    }, 3500);
+                },
+
+                fmtTime(s) {
+                    s = Math.max(0, Math.floor(s));
+                    return `${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+                }
+            };
+        }
+    </script>
+</body>
+</html>

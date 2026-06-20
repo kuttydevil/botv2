@@ -1,0 +1,105 @@
+{
+  "login": {
+    "inbox_link": [
+      "//a[contains(@href, '/direct/inbox/')]",
+      "//svg[@aria-label='Messenger']/ancestor::a",
+      "//a[contains(@href, '/direct/')]"
+    ],
+    "username": [
+      "//input[@name='username']",
+      "//input[@name='email']"
+    ],
+    "password": [
+      "//input[@name='password']",
+      "//input[@name='pass']"
+    ],
+    "submit_btn": [
+      "//button[@type='submit']",
+      "//div[@role='button'][.//div[text()='Log in']]",
+      "//div[@role='button'][.//span[text()='Log in']]"
+    ],
+    "save_info_not_now": [
+      "//button[text()='Not now']",
+      "//div[@role='button' and contains(text(), 'Not now')]"
+    ],
+    "notifications_not_now": [
+      "//button[text()='Not Now']",
+      "//button[contains(text(), 'Not Now')]"
+    ]
+  },
+  "upload": {
+    "create_btn": [
+      "//*[@aria-label='New post']",
+      "//span[contains(text(), 'Create')]/ancestor::a",
+      "//svg[@aria-label='New post']/ancestor::div[@role='button']"
+    ],
+    "post_option": [
+      "//span[contains(text(), 'Post')]",
+      "//span[text()='Post']"
+    ],
+    "file_input": [
+      "//input[@type='file']"
+    ],
+    "select_from_computer": [
+      "//button[contains(text(), 'Select from computer')]",
+      "//button[text()='Select From Computer']"
+    ],
+    "ok_btn": [
+      "//button[text()='OK']",
+      "//button[contains(text(), 'OK')]"
+    ],
+    "crop_btn": [
+      "//button[@type='button'][.//svg[@aria-label='Select crop']]",
+      "//button[contains(@class, '_aswp')][.//svg[@aria-label='Select crop']]",
+      "/html/body/div[4]/div[1]/div/div[3]/div/div/div/div/div/div/div/div[2]/div[1]/div/div/div/div/div[1]/div/div[2]/div"
+    ],
+    "crop_original": [
+      "//span[contains(text(), 'Original')]/ancestor::div[@role='button']",
+      "//span[text()='Original']",
+      "/html/body/div[4]/div[1]/div/div[3]/div/div/div/div/div/div/div/div[2]/div[1]/div/div/div/div/div[1]/div/div[1]/div/div[1]"
+    ],
+    "next_btn": [
+      "//div[text()='Next']",
+      "//div[@role='button' and text()='Next']",
+      "//button[text()='Next']"
+    ],
+    "caption_area": [
+      "//div[@data-lexical-editor='true']",
+      "//div[@role='textbox' and contains(@aria-label, 'Write a caption')]",
+      "//div[contains(@class, 'notranslate') and @role='textbox']",
+      "//div[@role='textbox']",
+      "//*[@aria-label='Write a caption...']"
+    ],
+    "share_btn": [
+      "//div[text()='Share']",
+      "//div[@role='button' and text()='Share']",
+      "//button[text()='Share']"
+    ],
+    "confirm": [
+      "//span[contains(text(), 'shared')]",
+      "//img[contains(@alt, 'Animated checkmark')]",
+      "//img[contains(@alt, 'checkmark')]"
+    ],
+    "close_btn": [
+      "//*[@aria-label='Close']",
+      "//div[@role='button']//svg[@aria-label='Close']"
+    ]
+  },
+  "scraping": {
+    "reels_tab_mute": [
+      "//button[@aria-label='Toggle audio']",
+      "//button[contains(@aria-label, 'audio')]"
+    ],
+    "reel_link": [
+      "//a[contains(@href, '/reel/')]"
+    ],
+    "thumbnail_img": [
+      ".//img[contains(@class, 'x5yr21d')]",
+      ".//img",
+      ".//video"
+    ],
+    "grid_indicator": [
+      "//a[contains(@href, '/reel/')]"
+    ]
+  }
+}
